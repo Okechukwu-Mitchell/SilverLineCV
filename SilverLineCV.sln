@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SilverLineCV", "SilverLineCV\SilverLineCV.csproj", "{274862FB-669C-4A2D-AE98-4C3997A427AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core", "Core\Core.csproj", "{701DD083-A3A0-4240-9741-30C3E98291F6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logic", "Services\Logic.csproj", "{A954D355-E563-4163-9B18-0C3126CACB10}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{274862FB-669C-4A2D-AE98-4C3997A427AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{274862FB-669C-4A2D-AE98-4C3997A427AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{274862FB-669C-4A2D-AE98-4C3997A427AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{274862FB-669C-4A2D-AE98-4C3997A427AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{701DD083-A3A0-4240-9741-30C3E98291F6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{701DD083-A3A0-4240-9741-30C3E98291F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{701DD083-A3A0-4240-9741-30C3E98291F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{701DD083-A3A0-4240-9741-30C3E98291F6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A954D355-E563-4163-9B18-0C3126CACB10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A954D355-E563-4163-9B18-0C3126CACB10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A954D355-E563-4163-9B18-0C3126CACB10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A954D355-E563-4163-9B18-0C3126CACB10}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {483F603A-6703-4F52-A425-90457E453755}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,26 @@
+﻿@model Core.Models.CvUploadResult
+
+@{
+    ViewData["Title"] = "CV Upload Result";
+}
+
+<div class="container mt-5">
+    <div class="card">
+        <h2 class="text-center mb-4">Uploaded CV - @Model.FileName</h2>
+
+        <pre style="background-color: #f8f9fa; padding: 20px; border-radius: 5px; white-space: pre-wrap;">
+            @Model.TextContent
+        </pre>
+
+        <a asp-action="UploadCv" class="btn btn-secondary mt-3">Upload Another</a>
+        <a asp-action="AnalyzeCv"
+           asp-controller="CV"
+           asp-route-text="@Model.TextContent"
+           asp-route-originalFileName="@Model.FileName"
+           class="btn btn-success mt-3">
+            Analyze This CV
+        </a>
+
+    </div>
+   
+</div>

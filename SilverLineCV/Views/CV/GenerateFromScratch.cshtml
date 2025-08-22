@@ -1,0 +1,271 @@
+﻿@{
+    ViewData["Title"] = "Generate CV";
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="container">
+    <h2 class="my-4">Generate CV from Scratch</h2>
+
+    <div>
+        <form id="cvForm">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label>Full Name</label>
+                    <input class="form-control" name="FullName" required />
+                </div>
+                <div class="col-md-6">
+                    <label>Email</label>
+                    <input class="form-control" id="email" name="Email" type="email" required />
+                </div>
+                <div class="col-md-6 mt-3">
+                    <label>Phone</label>
+                    <input class="form-control" id="phone" name="Phone" />
+                </div>
+                <div class="col-md-6 mt-3">
+                    <label>Address</label>
+                    <input class="form-control" id="address" name="Address" />
+                </div>
+            </div>
+
+            <h4>Social Media</h4>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label>LinkedIn</label>
+                    <input class="form-control" id="linkedIn" name="LinkedIn" placeholder="https://linkedin.com/in/yourname" />
+                </div>
+                <div class="col-md-4">
+                    <label>Facebook</label>
+                    <input class="form-control" id="facebook" name="Facebook" />
+                </div>
+                <div class="col-md-4">
+                    <label>X (Twitter)</label>
+                    <input class="form-control" id="x" name="X" />
+                </div>
+            </div>
+
+            <h4>Skills</h4>
+            <textarea class="form-control mb-3" id="skills" name="Skills" placeholder="e.g. C#, ASP.NET, SQL..." rows="3"></textarea>
+
+            <h4>Education</h4>
+            <div id="educationSection">
+                <div class="border rounded p-3 mb-3 edu-entry">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input class="form-control school" id="school" name="School[]" placeholder="School Name" />
+                        </div>
+                        <div class="col-md-6">
+                            <input class="form-control course" id="course" name="Course[]" placeholder="Program or Course" />
+                        </div>
+                        <div class="col-md-6 mt-2">
+                            <input type="date" class="form-control" name="EduStartDate[]" placeholder="Start Date" />
+                        </div>
+                        <div class="col-md-6 mt-2 end-date-container">
+                            <input type="date" class="form-control end-date" name="EduEndDate[]" placeholder="End Date" />
+                        </div>
+                        <div class="col-12 mt-2">
+                            <input type="checkbox" class="form-check-input stillStudying" />
+                            <label class="form-check-label">Still Studying Here</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Experience</h4>
+            <div id="experienceSection">
+                <div class="border rounded p-3 mb-3 exp-entry">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <input class="form-control company" id="company" name="Company[]" placeholder="Company Name" />
+                        </div>
+                        <div class="col-md-4">
+                            <input class="form-control position" id="position" name="Role[]" placeholder="Position/Role" />
+                        </div>
+                        <div class="col-md-4">
+                            <input type="date" class="form-control" name="ExpStartDate[]" />
+                        </div>
+                        <div class="col-md-6 mt-2 end-date-container">
+                            <input type="date" class="form-control end-date" name="ExpEndDate[]" />
+                        </div>
+                        <div class="col-12 mt-2">
+                            <input type="checkbox" class="form-check-input stillWorking" />
+                            <label class="form-check-label">Still Working Here</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Certifications</h4>
+            <input class="form-control mb-3" id="certifications" name="Certifications" placeholder="e.g. AWS Certified Developer" />
+
+            <h4>Projects / Portfolio</h4>
+            <input class="form-control mb-3" id="projects" name="Projects" placeholder="e.g. MyPortfolio.com, E-commerce App, etc." />
+
+            <h4>Achievements / Awards</h4>
+            <input class="form-control mb-4" id="achievements" name="Achievements" placeholder="e.g. Best Developer of the Year, 2022" />
+
+            <h4>Languages</h4>
+            <input name="Languages" id="languages" class="form-control mb-3" placeholder="e.g. English, French (Fluent)" />
+
+            <h4>Hobbies</h4>
+            <input name="Hobbies" id="hobbies" class="form-control mb-3" placeholder="e.g. Reading, Coding, Hiking" />
+
+            <h4>References</h4>
+            <textarea class="form-control mb-4" id="references" name="References" placeholder="Include references if any..." rows="3"></textarea>
+
+            <button type="submit" class="btn btn-primary">Generate CV</button>
+        </form>
+    </div>
+
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const idSelectors = [
+            '#phone', '#email', '#address', '#linkedIn', '#facebook', '#x',
+            '#skills', '#certifications', '#projects', '#achievements',
+            '#languages', '#hobbies'
+        ];
+
+        idSelectors.forEach(selector => attachAISuggestions(selector));
+
+        // For repeatable fields using class
+        document.querySelectorAll('.company, .position, .school, .course').forEach(input => {
+            attachAISuggestionsToInput(input);
+        });
+    });
+
+    function attachAISuggestions(selector) {
+        const input = document.querySelector(selector);
+        if (!input) {
+            console.warn(`${selector} not found`);
+            return;
+        }
+        attachAISuggestionsToInput(input);
+    }
+
+    function attachAISuggestionsToInput(inputField) {
+        // Avoid attaching more than once
+        if (inputField.dataset.suggestionAttached) return;
+        inputField.dataset.suggestionAttached = true;
+
+        const suggestionBox = document.createElement('div');
+        suggestionBox.classList.add('ai-suggestion-box');
+        suggestionBox.style.position = 'absolute';
+        suggestionBox.style.zIndex = 1000;
+        suggestionBox.style.backgroundColor = '#fff';
+        suggestionBox.style.border = '1px solid #ccc';
+        suggestionBox.style.display = 'none';
+        suggestionBox.style.maxHeight = '150px';
+        suggestionBox.style.overflowY = 'auto';
+        suggestionBox.style.padding = '5px';
+        suggestionBox.style.width = inputField.offsetWidth + 'px';
+
+        // Attach to parent
+        inputField.parentNode.style.position = 'relative';
+        inputField.parentNode.appendChild(suggestionBox);
+
+        inputField.addEventListener('input', function () {
+            const query = inputField.value;
+
+            if (query.length < 2) {
+                suggestionBox.style.display = 'none';
+                return;
+            }
+            // 🔽 Position suggestion box directly under the input
+            const offsetTop = inputField.offsetTop + inputField.offsetHeight;
+            suggestionBox.style.top = offsetTop + 'px';
+            suggestionBox.style.left = inputField.offsetLeft + 'px';
+            suggestionBox.style.width = inputField.offsetWidth + 'px';
+
+            const fieldName = inputField.name || inputField.className.split(' ')[0] || 'Unknown';
+
+            fetch(`/CV/GetSuggestions?fieldName=${encodeURIComponent(fieldName)}&input=${encodeURIComponent(query)}`)
+                .then(response => response.json())
+                .then(data => {
+                    suggestionBox.innerHTML = '';
+
+                    if (!data || data.length === 0) {
+                        suggestionBox.style.display = 'none';
+                        return;
+                    }
+
+                    data.forEach(item => {
+                        const option = document.createElement('div');
+                        option.textContent = item;
+                        option.classList.add('suggestion-option');
+                        option.style.cursor = 'pointer';
+                        option.style.padding = '4px 6px';
+
+                        option.addEventListener('click', () => {
+                            inputField.value = item;
+                            suggestionBox.style.display = 'none';
+                        });
+
+                        suggestionBox.appendChild(option);
+                    });
+
+                    suggestionBox.style.display = 'block';
+                })
+                .catch(err => {
+                    console.error('AI suggestion fetch error:', err);
+                    suggestionBox.style.display = 'none';
+                });
+        });
+
+        inputField.addEventListener('blur', () => {
+            setTimeout(() => {
+                suggestionBox.style.display = 'none';
+            }, 200);
+        });
+    }
+</script>
+
+<style>
+    .ai-suggestion-box {
+        width: 100%;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        border-radius: 4px;
+    }
+
+    .suggestion-item:hover {
+        background-color: #f0f0f0;
+    }
+
+    .ai-suggestion-box div:hover {
+        background: #eee;
+    }
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        // Handle still studying toggle
+        $(document).on('change', '.stillStudying', function () {
+            var container = $(this).closest('.edu-entry');
+            var endDate = container.find('.end-date-container');
+            if ($(this).is(':checked')) {
+                endDate.hide();
+            } else {
+                endDate.show();
+            }
+        });
+
+        // Handle still working toggle
+        $(document).on('change', '.stillWorking', function () {
+            var container = $(this).closest('.exp-entry');
+            var endDate = container.find('.end-date-container');
+            if ($(this).is(':checked')) {
+                endDate.hide();
+            } else {
+                endDate.show();
+            }
+        });
+
+        // Trigger change on page load for any pre-checked checkboxes
+        $('.stillStudying, .stillWorking').trigger('change');
+    });
+</script>
+
+
+

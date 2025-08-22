@@ -1,0 +1,33 @@
+﻿@model Core.Models.CvAnalysisResult
+
+@{
+    ViewData["Title"] = "Rewritten CV";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Your Rewritten CV</h2>
+
+    <div class="alert alert-success mt-2" style="white-space: pre-wrap;">
+        @Model.RewrittenCv
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="DownloadDocx"
+           asp-controller="CV"
+           asp-route-cv="@Model.RewrittenCv"
+           asp-route-fileName="@Model.OriginalFileName"
+           class="btn btn-primary">
+            DOCX
+        </a>
+        <a asp-action="DownloadPdf"
+           asp-controller="CV"
+           asp-route-cv="@Model.RewrittenCv"
+           asp-route-fileName="@Model.OriginalFileName"
+           class="btn btn-danger">
+            PDF
+        </a>
+        <a asp-action="UploadCv" asp-controller="CV" class="btn btn-secondary">
+            Start Over
+        </a>
+    </div>
+</div>

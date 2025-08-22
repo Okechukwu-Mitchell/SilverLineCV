@@ -1,0 +1,29 @@
+﻿@model Core.Models.CvAnalysisResult
+
+@{
+    ViewData["Title"] = "CV Analysis Result";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Your CV Analysis</h2>
+
+    <h5 class="mt-4">AI Feedback & Suggestions:</h5>
+    <div class="alert alert-info mt-2" style="white-space: pre-wrap;">
+        @Model.AiFeedback
+    </div>
+
+    <h5 class="mt-5">Original CV Text:</h5>
+    <pre style="background-color: #f8f9fa; padding: 20px; border-radius: 5px; white-space: pre-wrap;">
+        @Model.OriginalText
+    </pre>
+
+    <a asp-action="UploadCv" class="btn btn-secondary mt-3">Upload Another</a>
+
+    <a asp-controller="CV"
+        asp-action="RewriteCv"
+       asp-route-text="@Model.OriginalText"
+       asp-route-originalFileName="@Model.OriginalFileName"
+       class="btn btn-success mt-3">
+        Rewrite My CV
+    </a>
+</div>
